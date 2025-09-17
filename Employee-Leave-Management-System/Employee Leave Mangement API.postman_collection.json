@@ -1,0 +1,215 @@
+{
+	"info": {
+		"_postman_id": "4924818d-ec74-4bb8-ae60-100d59f62bf9",
+		"name": "Employee Leave Mangement API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47131618",
+		"_collection_link": "https://docking-module-engineer-52345230-1297485.postman.co/workspace/Mitali-Pandhe's-Workspace~16920cee-0eab-4bb5-8df9-baf442724486/collection/47131618-4924818d-ec74-4bb8-ae60-100d59f62bf9?action=share&source=collection_link&creator=47131618"
+	},
+	"item": [
+		{
+			"name": "View own leave history",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "EMPLOYEE",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/leaves/mine?empId=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"leaves",
+						"mine"
+					],
+					"query": [
+						{
+							"key": "empId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Apply for a leave",
+			"protocolProfileBehavior": {
+				"followOriginalHttpMethod": true,
+				"followRedirects": false
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "EMPLOYEE",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"startDate\": \"2025-09-17\",\r\n  \"endDate\": \"2025-09-18\",\r\n  \"leaveType\": \"CASUAL\",\r\n  \"reason\": \"Personal work\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/leaves/apply?employeeId=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"leaves",
+						"apply"
+					],
+					"query": [
+						{
+							"key": "employeeId",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View all pending leave requests",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "ADMIN",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/api/leaves/pending",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"leaves",
+						"pending"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Approve leave",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "ADMIN",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/api/leaves/2/approve",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"leaves",
+						"2",
+						"approve"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reject leave",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "ADMIN",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8080/api/leaves/104/reject",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"leaves",
+						"104",
+						"reject"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Register Employee",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-ROLE",
+						"value": "EMPLOYEE",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/register/employee",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"register",
+						"employee"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
